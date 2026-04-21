@@ -16,10 +16,10 @@ const FilterSidebar = () => {
             material: [],
             brand: [],
             minPrice: 0,
-            maxPrice: 100,
+            maxPrice: 10000,
         }
     )
-    const [priceRange, setPriceRange] = useState([0, 100])
+    const [priceRange, setPriceRange] = useState([0, 10000])
     const categories = ["Top Wear", "Bottom Wear"]
     const colors = [
         "Red", "Blue", "Black", "Green", "Yellow", "Gray", "White", "Pink", "Beige", "Navy"
@@ -101,7 +101,7 @@ const FilterSidebar = () => {
         if (key === 'minPrice' && value !== 0) {
           params.append(key, value);
         }
-        if (key === 'maxPrice' && value !== 100) {
+        if (key === 'maxPrice' && value !== 10000) {
           params.append(key, value);
         }
       });
@@ -122,7 +122,7 @@ const FilterSidebar = () => {
             material: params.material ? params.material.split(",").filter(m => m) : [],
             brand: params.brand ? params.brand.split(",").filter(b => b) : [],
             minPrice: Number(params.minPrice) || 0,
-            maxPrice: Number(params.maxPrice) || 100,
+            maxPrice: Number(params.maxPrice) || 10000,
         };
 
         setFilters(newFilters);
@@ -263,21 +263,21 @@ const FilterSidebar = () => {
             {/* Price range filter (Range) - Uses handleFilterChange */}
             <div className="mb-8">
                 <label htmlFor="price-range" className='text-gray-600 font-medium mb-2 block'>
-                    Price Range: ${Filters.minPrice} - ${Filters.maxPrice}
+                    Price Range: ₹{Filters.minPrice} - ₹{Filters.maxPrice}
                 </label>
                 <input
                     id="price-range"
                     type="range"
                     name='priceRange'
                     min={0}
-                    max={100}
+                    max={10000}
                     className='w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer'
                     onChange={handlePriceChagen} // 🐛 FIX 3: Uses unified handler
                     value={priceRange[1]}
                 />
                 <div className="flex justify-between text-gray-600 mt-2">
-                    <span>$0</span>
-                    <span>${Filters.maxPrice}</span>
+                    <span>₹0</span>
+                    <span>₹{Filters.maxPrice}</span>
                 </div>
             </div>
 

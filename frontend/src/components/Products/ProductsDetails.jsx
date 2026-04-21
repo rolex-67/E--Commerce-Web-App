@@ -11,7 +11,7 @@ const ProductsDetails = ({ productId }) => {
   const dispatch = useDispatch();
 
   const { selectedProduct: product, loading, error, similarProducts } = useSelector((state) => state.products);
-  const { user, guestID } = useSelector((state) => state.auth); // Ensure guestID matches your authSlice state name
+  const { userInfo: user, guestID } = useSelector((state) => state.auth); // userInfo matches authSlice state
 
   const [mainImage, setMainImage] = useState("");
   const [selectedSize, setselectedSize] = useState("");
@@ -158,9 +158,9 @@ const ProductsDetails = ({ productId }) => {
               {product.name}
             </h1>
             <p className="text-lg text-gray-600 mb-1 line-through">
-              {product.originalPrice && `$${product.originalPrice}`}
+              {product.originalPrice && `₹${product.originalPrice}`}
             </p>
-            <p className="text-xl text-gray-500 mb-2">${product.price}</p>
+            <p className="text-xl text-gray-500 mb-2">₹{product.price}</p>
             <p className="text-gray-600 mb-4 ">{product.description}</p>
 
             <div className="mb-4 ">

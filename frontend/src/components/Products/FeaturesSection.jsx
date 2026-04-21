@@ -11,7 +11,7 @@ const FeaturesSection = () => {
                 </div>
                 <h4 className='tracking-tighter mb-2'>FREE INTERNATIONAL SHIPPING</h4>
                 <p className='text-gray-600 text-sm tracking-tighter'>
-                    On all Order over $100.00
+                    On all Order over ₹4999.00
                 </p>
             </div>
             <div className="flex flex-col items-center">

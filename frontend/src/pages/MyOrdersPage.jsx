@@ -82,7 +82,7 @@ const MyOrdersPage = () => {
                     <td className="py-2 px-2 sm:py-4 sm:px-4">{order.orderItems?.length ?? 0}</td>
                     <td className="py-2 px-2 sm:py-4 sm:px-4">
                       {typeof order.totalPrice === "number"
-                        ? `$${order.totalPrice.toFixed(2)}`
+                        ? `₹${order.totalPrice.toFixed(2)}`
                         : order.totalPrice ?? "—"}
                     </td>
                     <td className="py-2 px-2 sm:py-4 sm:px-4">
@@ -99,8 +99,14 @@ const MyOrdersPage = () => {
               })
             ) : (
               <tr>
-                <td colSpan={7} className="py-4 px-4 text-center text-gray-500">
-                  You have no orders
+                <td colSpan={7} className="py-10 px-4 text-center">
+                  <p className="text-gray-500 mb-4">You have no orders yet.</p>
+                  <button 
+                    onClick={() => navigate('/collection/all')}
+                    className="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition"
+                  >
+                    Start Shopping
+                  </button>
                 </td>
               </tr>
             )}

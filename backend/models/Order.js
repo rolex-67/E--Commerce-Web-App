@@ -15,8 +15,12 @@ const orderItemSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    // FIX 4: Changed price type from String → Number.
+    // All upstream sources (product.js, cart.js, checkout.js) store price as Number.
+    // String type caused silent coercion and potential Mongoose validation failures when
+    // copying checkout items (which have numeric prices) into an Order.
     price: {
-      type: String,
+      type: Number,
       required: true,
     },
     size: String,

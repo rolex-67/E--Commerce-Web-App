@@ -1,7 +1,8 @@
 import express from "express";
 import checkout from "../models/checkout.js";
 import Order from "../models/Order.js";
-import cart from "../models/cart.js";
+// FIX 2: Import Cart model — was missing, causing ReferenceError in the finalize route when calling Cart.findOneAndDelete()
+import Cart from "../models/cart.js";
 import { protect } from "../middleware/authmiddleware.js";
 const router = express.Router();
 
@@ -81,20 +82,23 @@ router.post("/:id/finalize", protect, async (req, res) => {
     if (checkoutSession.isPaid && !checkoutSession.isFinalized) {
       const order = await Order.create({
         user: checkoutSession.user,
-        shippingAddress: checkoutSession.shippingAddress,
+        // FIX 3: Changed 'shippingAddress' → 'shipping' to match the Order schema field name.
+        // checkoutSession.shippingAddress was always undefined because the Checkout model stores it as 'shipping'.
+        // This was silently failing Mongoose validation (address is required) and never creating orders.
+        shipping: checkoutSession.shipping,
         orderItems: checkoutSession.checkoutItems,
         paymentMethod: checkoutSession.paymentMethod,
         totalPrice: checkoutSession.totalPrice,
         isPaid: true,
         paidAt: checkoutSession.paidAt,
-        isDelivered: false, // Added missing required property
         paymentStatus: "paid",
         paymentDetails: checkoutSession.paymentDetails,
       });
       checkoutSession.isFinalized = true;
       checkoutSession.finalizedAt = Date.now();
       await checkoutSession.save();
-      await Cart.findOneAndDelete({user: checkoutSession.user});
+      // FIX 2 (continued): Cart is now imported above so this no longer throws ReferenceError
+      await Cart.findOneAndDelete({ user: checkoutSession.user });
       return res.status(201).json({ message: "Order finalized", order });
     } else if (!checkoutSession.isPaid) {
       return res.status(400).json({ message: "Checkout not paid" });

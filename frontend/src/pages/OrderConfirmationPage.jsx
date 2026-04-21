@@ -67,7 +67,7 @@ const OrderConfirmationPage = () => {
                     {item.color} | {item.size}
                   </p>
                   <div className='ml-auto text-right '>
-                    <p className='text-md '>${item.price}</p>
+                    <p className='text-md '>₹{item.price}</p>
                     <p className='text-sm text-gray-500'>Qty: {item.quantity}</p>
 
                   </div>

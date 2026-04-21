@@ -26,7 +26,7 @@ const ProductsGrid = ({ products,loading,error }) => {
               />
             </div>
             <h3 className="text-sm font-semibold mb-2">{product.name}</h3>
-            {product.price && <p className="text-gray-500">${product.price}</p>}
+            {product.price && <p className="text-gray-500">₹{product.price}</p>}
           </div>
         </Link>
       ))}

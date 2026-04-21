@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { HiOutlineShoppingBag } from "react-icons/hi";
+import { HiOutlineShoppingBag, HiOutlineUser } from "react-icons/hi";
 import { HiOutlineBars3, HiBars3BottomRight } from "react-icons/hi2";
 import { IoMdClose } from "react-icons/io";
 import { useSelector, useDispatch } from "react-redux"; 
@@ -82,8 +82,14 @@ const Navbar = () => {
             </Link>
           )}
 
-          <Link to="/profile" className="hover:text-black">
-            <HiOutlineBars3 className="h-6 w-6 text-gray-700" />
+          <Link to="/profile" className="hover:text-black flex items-center gap-2">
+            <HiOutlineUser className="h-6 w-6 text-gray-700" />
+            {user && (
+              <div className="hidden md:flex flex-col text-xs leading-tight">
+                <span className="font-semibold">{user.name}</span>
+                <span className="text-gray-500 capitalize">{user.role}</span>
+              </div>
+            )}
           </Link>
           <button
             onClick={togglecartdrawer}

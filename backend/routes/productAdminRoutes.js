@@ -1,24 +1,21 @@
-const express = require('express');
-const { default: product } = require('../models/product');
-const { admin, protect } = require('../middleware/authmiddleware');
+// FIX: Converted from CommonJS to ESM — project uses "type":"module" in package.json
+import express from 'express';
+import Product from '../models/product.js';
+import { admin, protect } from '../middleware/authmiddleware.js';
 
-const router=express.Router()
-// FIX: Correctly access the Mongoose model from the default export
-const ProductModel = product; 
+const router = express.Router();
 
-//ROUTE GET/api/admin/products
-//GET all products (admin only)
+// GET /api/admin/products
+// GET all products (admin only)
 router.get('/', protect, admin, async (_req, res) => {
-    try { 
-        // FIX: Use the correctly defined ProductModel
-        const products = await ProductModel.find({}); 
-        res.json(products);
-    }
-    catch (error) {
-        console.log(error);
-        res.status(500).json({ message: error.message });
-    }
+    try { 
+        const products = await Product.find({});
+        res.json(products);
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: error.message });
+    }
 });
 
-
-module.exports=router;
+// FIX: ESM default export replaces module.exports
+export default router;

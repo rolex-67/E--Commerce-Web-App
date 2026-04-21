@@ -4,7 +4,7 @@ import PayPalButton from './PayPalButton'
 import axios from 'axios'
 import { useDispatch, useSelector } from 'react-redux';
 import { createCheckout } from '../../../redux/slice/checkoutSlice';
-import { fetchCart } from '../../../redux/slice/cartSlice';
+import { fetchCart, clearCart } from '../../../redux/slice/cartSlice';
 
 const Checkkoout = () => {
     const navigate = useNavigate();
@@ -58,6 +58,11 @@ const Checkkoout = () => {
 
         if (!cart || !cart.products || cart.products.length === 0) {
             alert("Your cart is empty!");
+            return;
+        }
+
+        if (!shippingAdress.firstname || !shippingAdress.lastname || !shippingAdress.address || !shippingAdress.city || !shippingAdress.postalcode || !shippingAdress.country || !shippingAdress.phone) {
+            alert("Please fill in all delivery details before continuing.");
             return;
         }
 
@@ -169,6 +174,10 @@ const Checkkoout = () => {
                     },
                 }
             );
+            
+            // Clear cart from Redux and optionally backend if backend doesn't handle it
+            dispatch(clearCart());
+            
             navigate("/order-confirmation");
         } catch (error) {
             console.error("Finalizing checkout failed:", error);
@@ -210,7 +219,7 @@ const Checkkoout = () => {
             {/* LEFT SECTION */}
             <div className="bg-white rounded-lg p-6">
                 <h2 className="text-2xl uppercase mb-6">Checkout</h2>
-                <form onSubmit={handleCreateCheckout}>
+                <form onSubmit={handleCreateCheckout} noValidate>
                     <h3 className='text-lg mb-4'>Contact Details</h3>
                     <div className="mb-4">
                         <label className='block text-gray-700'>Email</label>
@@ -378,7 +387,7 @@ const Checkkoout = () => {
                                     </div>
                                 </div>
                                 <p className='text-xl'>
-                                    ${itemTotal.toFixed(2)}
+                                    ₹{itemTotal.toFixed(2)}
                                 </p>
                             </div>
                         );
@@ -387,7 +396,7 @@ const Checkkoout = () => {
 
                 <div className="flex justify-between items-center text-lg mb-4">
                     <p>SubTotal</p>
-                    <p>${displayTotal.toFixed(2)}</p>
+                    <p>₹{displayTotal.toFixed(2)}</p>
                 </div>
 
                 <div className="flex justify-between items-center text-lg">
@@ -397,7 +406,7 @@ const Checkkoout = () => {
 
                 <div className="flex justify-between items-center text-lg mt-4 border-t pt-4 font-semibold">
                     <p>Total</p>
-                    <p>${displayTotal.toFixed(2)}</p>
+                    <p>₹{displayTotal.toFixed(2)}</p>
                 </div>
             </div>
         </div>

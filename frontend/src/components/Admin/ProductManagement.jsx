@@ -46,7 +46,7 @@ const ProductManagement = () => {
                             <tr key={product._id} className='border-b hover:bg-gray-50 cursor-pointer '>
                                 {/* FIX 3: Corrected typo from product.nAME to product.name */}
                                 <td className='p-4 font-medium text-gray-900 whitespace-nowrap ' >{product.name}</td> 
-                                <td className='p-4'>${product.price}</td>
+                                <td className='p-4'>₹{product.price}</td>
                                 <td className='p-4'>{product.sku}</td> 
                                 <td className='p-4'>
                                     <Link 

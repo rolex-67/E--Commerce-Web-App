@@ -6,9 +6,10 @@ import { useSelector } from "react-redux";
 
 const CartDrwaer = ({ draweropen, togglecartdrawer }) => {
     const navigate = useNavigate();
-    const { user, guestId } = useSelector((state) => state.auth);
+    const { userInfo, guestID } = useSelector((state) => state.auth);
     const { cart } = useSelector((state) => state.cart);
-    const userId = user?._id || null;
+    const userId = userInfo?._id || null;
+    const guestId = guestID;
 
     // FIX: Robust check to see if there are products to render
     // We check if cart exists, if products array exists, and if it has length > 0
@@ -16,7 +17,7 @@ const CartDrwaer = ({ draweropen, togglecartdrawer }) => {
 
     const handlecheckout = () => {
         togglecartdrawer();
-        if (!user) {
+        if (!userInfo) {
             navigate("/login?redirect=checkout");
         } else {
             navigate("/checkout");

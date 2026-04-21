@@ -7,7 +7,7 @@ import { loginUser } from "../../redux/slice/authSlice";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { mergeCart } from "../../redux/slice/cartSlice";
-
+import { toast } from "sonner";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -38,7 +38,10 @@ const Login = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(loginUser({ email, password }));
+    dispatch(loginUser({ email, password }))
+      .unwrap()
+      .then(() => toast.success("Login successful!"))
+      .catch((err) => toast.error(err?.message || "Login failed. Please check your credentials."));
   };
 
   return (

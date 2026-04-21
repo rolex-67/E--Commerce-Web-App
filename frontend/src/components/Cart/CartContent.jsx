@@ -84,7 +84,7 @@ const CartContent = ({ cart, userId, guestId }) => {
                         
                         <div className="flex flex-col items-end gap-2">
                             <p className="font-semibold text-gray-900">
-                                ${Number(product.price).toLocaleString()}
+                                ₹{Number(product.price).toLocaleString()}
                             </p>
                             <button 
                                 onClick={() => handleRemoveItem(product)}

@@ -1,9 +1,8 @@
-const dotenv = require("dotenv");
-const mongoose = require("mongoose");
-const Product = require("./models/product").default;
-const User = require("./models/User").default;
-const cart = require("./models/cart").default;
-const products = require("./data/products");
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import Product from "./models/product.js";
+import User from "./models/User.js";
+import products from "./data/products.js";
 
 dotenv.config();
 
@@ -22,14 +21,12 @@ const seedData = async () => {
     // Clear existing data
     await Product.deleteMany();
     await User.deleteMany();
-    await cart.deleteMany();
     console.log('Existing data cleared.');
 
     // Create a default admin User
     const createdUser = await User.create({
       name: "Admin User",
-      // FIX: Corrected typo in admin email
-      email: "admin@example.com", 
+      email: "admin@example.com",
       password: "123456",
       role: "admin",
     });
@@ -38,14 +35,12 @@ const seedData = async () => {
     // Assign default user Id to each product
     const userID = createdUser._id;
     const sampleProducts = products.map((prod) => {
-      // Note: This relies on the fix made to the product model 
-      // (imageS -> images) and the data structure in products.js
       return { ...prod, user: userID };
     });
 
     // Insert the product data into the database
     await Product.insertMany(sampleProducts);
-    console.log('Product data seeded successfully');
+    console.log(`✅ ${sampleProducts.length} products seeded successfully`);
     process.exit(0);
 
   } catch (error) {
@@ -54,6 +49,4 @@ const seedData = async () => {
   }
 };
 
-// Only call seedData if this script is executed directly
-// If you use an external tool to manage seeding, you might want to adjust this.
 seedData();

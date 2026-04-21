@@ -146,7 +146,7 @@ const NewArrivals = () => {
               className="w-full h-[500px] object-cover rounded-lg"
             />
             <h3 className="mt-2 font-semibold">{product.name}</h3>
-            <p className="text-gray-600">${product.price}</p>
+            <p className="text-gray-600">₹{product.price}</p>
           </div>
         ))}
       </div>

@@ -26,7 +26,9 @@ export const fetchCart = createAsyncThunk(
       return response.data;
     } catch (error) {
       console.error("Error fetching cart:", error);
-      return rejectWithValue(error.response.data);
+      // FIX 7: Added optional chaining (?.) on error.response to prevent a TypeError
+      // crash when the server is unreachable and error.response is undefined.
+      return rejectWithValue(error.response?.data || { message: "Network error" });
     }
   }
 );

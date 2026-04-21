@@ -3,6 +3,8 @@ import Header from '../Common/Header'
 import Footer from '../Common/Footer'
 import { Outlet } from 'react-router-dom'
 
+import Chatbot from '../Common/Chatbot'
+
 const UserLayout = () => {
   return (
     <>
@@ -11,6 +13,7 @@ const UserLayout = () => {
       <Outlet/>
     </main>
     <Footer/>
+    <Chatbot/>
     </>
   )
 }

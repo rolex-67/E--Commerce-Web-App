@@ -17,7 +17,7 @@ const Register = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const location = useLocation();
-    const { user, guestId ,loading} = useSelector((state) => state.auth);
+    const { userInfo: user, guestID: guestId, loading } = useSelector((state) => state.auth);
     const { cart } = useSelector((state) => state.cart);
 
     //Get redirect path from query parameters
@@ -27,7 +27,7 @@ const Register = () => {
     React.useEffect(() => {
         if (user) {
             if (cart?.products?.length > 0 && guestId) {
-                dispatch(mergeCart({ guestId, user })).then(() => {
+                dispatch(mergeCart({ guestId, userId: user._id })).then(() => {
                     navigate(isCheckoutRedirect ? '/checkout' : '/');
                 });
             } else {
@@ -38,9 +38,10 @@ const Register = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        // FIX: Replaced alert() with non-blocking toast
-        toast.success("Registration attempt initiated. Check console for Redux dispatch.", { duration: 2000 });
-        dispatch(registerUser({ name, email, password }));
+        dispatch(registerUser({ name, email, password }))
+            .unwrap()
+            .then(() => toast.success("Registration successful!"))
+            .catch((err) => toast.error(err?.message || "Registration failed."));
     };
 
     return (

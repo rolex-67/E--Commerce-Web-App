@@ -1,12 +1,15 @@
-// routes/upload.js (CommonJS)
-const express = require("express");
-const multer = require("multer");
-const cloudinary = require("cloudinary").v2;
-const streamifier = require("streamifier");
-const dotenv = require("dotenv");
+// FIX: Converted from CommonJS to ESM — project uses "type":"module" in package.json
+import express from 'express';
+import multer from 'multer';
+import cloudinary from 'cloudinary';
+import streamifier from 'streamifier';
+import dotenv from 'dotenv';
 dotenv.config();
 
-cloudinary.config({
+// FIX: Access cloudinary.v2 correctly in ESM named import
+const cloudinaryV2 = cloudinary.v2;
+
+cloudinaryV2.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
@@ -32,7 +35,7 @@ router.post("/", upload.single("image"), async (req, res) => {
 
     const streamUpload = (buffer) =>
       new Promise((resolve, reject) => {
-        const stream = cloudinary.uploader.upload_stream(
+        const stream = cloudinaryV2.uploader.upload_stream(
           {
             folder: "ecommerce_images",
             resource_type: "auto",
@@ -50,8 +53,6 @@ router.post("/", upload.single("image"), async (req, res) => {
       });
 
     const result = await streamUpload(fileBuffer);
-
-    // Respond with both url and public_id so caller can persist both.
     return res.status(200).json({ imageUrl: result.secure_url, public_id: result.public_id });
   } catch (error) {
     console.error("Upload Error:", error && (error.stack || error.message || error));
@@ -59,4 +60,5 @@ router.post("/", upload.single("image"), async (req, res) => {
   }
 });
 
-module.exports = router;
+// FIX: ESM default export replaces module.exports
+export default router;
